@@ -10,7 +10,7 @@ videos are produced for it, exactly like the 'wild' video of Parts 1 / 2.
 from typing import List, Optional, Sequence
 
 import config
-from datasets import Clip, _subsample_evenly, list_images  # Part 1
+from my_datasets import Clip, _subsample_evenly, list_images  # Part 1
 
 
 def get_videolq_clips(clip_names: Optional[Sequence[str]] = None, max_clips: Optional[int] = None,

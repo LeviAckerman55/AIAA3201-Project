@@ -53,6 +53,10 @@ No mmcv / mmediting is needed: EDVR, TecoGAN, BasicVSR++ and RealBasicVSR are im
   (`videoLQ/000/00000000.png … videoLQ/049/…`).
 * **Checkpoints**: put each model's file(s) into its folder under `checkpoints/` as shown above; the `*.pth` inside is found
   automatically (TecoGAN needs the one-off conversion described in the Part 2 README).
+  
+  RealBasicVSR: https://drive.google.com/file/d/1OYR1J2GXE90Zu2gVU5xc0t0P_UmKH7ID
+
+  BasicVSR++: https://download.openmmlab.com/mmediting/restorers/basicvsr_plusplus/basicvsr_plusplus_c64n7_8x1_600k_reds4_20210217-db622b2f.pth
 
 ## Run
 

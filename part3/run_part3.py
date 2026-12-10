@@ -45,7 +45,7 @@ import pandas as pd
 import torch
 
 import config
-import datasets
+import my_datasets as datasets
 import fusion
 import videolq
 from hybrid import DEFAULT_TTA, AUGMENTATIONS, METHOD_NEEDS, PART3_METHODS, build_pipeline

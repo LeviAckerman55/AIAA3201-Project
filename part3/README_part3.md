@@ -4,7 +4,7 @@ Goal: *"Generative models often create artifacts. Calculate pixel-wise uncertain
 regions and a generative model for uncertain textures."*
 
 ```
-LR clip --> BasicVSR++ (fidelity)  ----------------------> F
+LR clip --> BasicVSR++ (fidelity)  ----------------------> F 
    |        BasicVSR++ on K augmented copies (TTA) -------> u = per-pixel std over the K outputs
    |        RealBasicVSR (generative, trained on real degradations) --> G
    +--> m = soft-threshold(smooth(u))        hybrid = (1 - m) * F + m * G

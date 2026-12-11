@@ -52,6 +52,8 @@ No mmcv / mmediting is needed: EDVR, TecoGAN, BasicVSR++ and RealBasicVSR are im
   sub-folders (`val_sharp`, `val_sharp_bicubic`, `train_sample_sharp`, `train_sample_bicubic`, `vimeo90k_test`) are listed in that file.
 * **VideoLQ** (Part 3): put the folder `videoLQ/` directly under the project root, next to `code/`
   (`videoLQ/000/00000000.png … videoLQ/049/…`).
+
+  https://drive.google.com/drive/folders/1-1iJRNdqdFZWOnoUU4xG1Z1QhwsGwMDy
 * **Checkpoints**: put each model's file(s) into its folder under `checkpoints/` as shown above; the `*.pth` inside is found
   automatically (TecoGAN needs the one-off conversion described in the Part 2 README).
   

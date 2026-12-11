@@ -34,7 +34,7 @@ if the code lives elsewhere.
 Python 3.8 or newer and a CUDA GPU (CPU works but is very slow).
 
 ```bash
-pip install torch torchvision numpy opencv-python pandas        # all parts
+pip install torch torchvision numpy opencv-python pandas scipy       # all parts
 pip install lpips pytorch-fid                                   # LPIPS / tLPIPS / FID (weights are downloaded on first use)
 pip install tensorflow-cpu     # Part 2 only, and only once: converts the official TecoGAN TensorFlow checkpoint
 pip install pyiqa matplotlib   # Part 3 only: no-reference metrics (NIQE, IL-NIQE, CLIP-IQA, MUSIQ) and figures

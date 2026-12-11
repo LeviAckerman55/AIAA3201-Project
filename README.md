@@ -23,6 +23,7 @@ project/
 │   ├── EDSR_baseline_x4/   EDVR_REDS_SR_L/   EDVR_Vimeo90K_SR_L/   TecoGAN/
 │   └── BasicVSR++/   RealBasicVSR_x4/
 ├── videoLQ/                          VideoLQ dataset, used by Part 3  →  videoLQ/<000…049>/00000000.png …
+├── wild_video/play_piano.mp4         wild video (320x240, 84 frames)
 └── outputs/part1, part2, part3/      created by the scripts (tables, videos, frames)
 ```
 The project root is detected automatically (two folders above each `config.py`); set the environment variable `VSR_ROOT`

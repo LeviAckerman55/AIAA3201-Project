@@ -48,7 +48,7 @@ def main():
     rows = []
     for m in methods:
         for v in sorted((root / "videos" / m).glob("*.mp4")):
-            r = subprocess.run([sys.executable, "evaluate_one_video.py", "-v", str(v.resolve()), "--device", "cuda"], cwd=a.dover_dir,
+            r = subprocess.run([sys.executable, "evaluate_one_video.py", "-v", str(v.resolve()), "--device", "cuda", "-f"], cwd=a.dover_dir,
                                capture_output=True, text=True)
             (root / "dover_logs" / f"{m}_{v.stem}.log").write_text(r.stdout + "\n" + r.stderr)
             rows.append({"method": m, "clip": v.stem, "dover": parse_score(r.stdout)})

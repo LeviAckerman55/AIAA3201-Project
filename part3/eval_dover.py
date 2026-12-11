@@ -25,13 +25,23 @@ import config
 
 def parse_score(text):
     """Prefer the line with the fused / overall score; fall back to the last percentage printed."""
-    for line in text.splitlines()[::-1]:
-        if re.search(r"overall|fused|normali", line, re.I):
-            nums = re.findall(r"(-?\d+(?:\.\d+)?)\s*%?", line)
-            if nums:
-                return float(nums[-1]) / 100.0
-    nums = re.findall(r"(\d+(?:\.\d+)?)\s*%", text)
-    return float(nums[-1]) / 100.0 if nums else float("nan")
+    match = re.search(
+        r"Normalized fused overall score\s*"
+        r"\(scale in \[0,\s*1\]\):\s*"
+        r"([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)",
+        text,
+        re.I
+    )
+
+    if match is None:
+        raise ValueError("DOVER fused overall score not found")
+
+    score = float(match.group(1))
+
+    if not 0 <= score <= 1:
+        raise ValueError(f"Invalid DOVER score: {score}")
+
+    return score
 
 
 def main():
@@ -48,7 +58,7 @@ def main():
     rows = []
     for m in methods:
         for v in sorted((root / "videos" / m).glob("*.mp4")):
-            r = subprocess.run([sys.executable, "evaluate_one_video.py", "-v", str(v.resolve()), "--device", "cuda", "-f"], cwd=a.dover_dir,
+            r = subprocess.run([sys.executable, "evaluate_one_video.py", "-v", str(v.resolve()), "--device", "cuda", "-fusion"], cwd=a.dover_dir,
                                capture_output=True, text=True)
             (root / "dover_logs" / f"{m}_{v.stem}.log").write_text(r.stdout + "\n" + r.stderr)
             rows.append({"method": m, "clip": v.stem, "dover": parse_score(r.stdout)})
